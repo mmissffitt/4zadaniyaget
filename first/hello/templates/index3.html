@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Статистика</title>
+</head>
+<body>
+    <h1>Общая статистика</h1>
+    <ul>
+        <li>Всего книг: {{ total_books }}</li>
+        <li>Средняя цена: {{ avg_price }}</li>
+        <li>Годы издания: от {{ earliest_year }} до {{ latest_year }}</li>
+    </ul>
+    
+    <h2>Авторы с несколькими книгами</h2>
+    {% if authors_with_books %}
+    <table border="1">
+        <tr>
+            <th>Имя автора</th>
+            <th>Количество книг</th>
+        </tr>
+        {% for author in authors_with_books %}
+        <tr>
+            <td>{{ author.name }}</td>
+            <td>{{ author.book_count }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Таких авторов нет</p>
+    {% endif %}
+</body>
+</html>

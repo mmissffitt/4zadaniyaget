@@ -2,8 +2,48 @@ from django.shortcuts import render
 from .models import *
 # Create your views here.
 
-def index(request):
-    pass
+def task1(request):
+    book = Book.objects.filter(is_available = True)
+    book = Book.objects.order_by('title')
+    context = {
+        'people' : book
+    }
+    return render(request, 'index.html', context)
+
+def task2(request):
+    id_a = 3
+    books = Book.objects.filter(author=id_a).order_by("-publication_year")
+    return render(request, 'index2.html', {'books': books})
+
+from django.db.models import Count, Avg, Min, Max
+
+def task3(request):
+    total_books = Book.objects.count()
+    avg_price = Book.objects.aggregate(avg=Avg('price'))['avg'] or 0
+    years = Book.objects.aggregate(
+        earliest=Min('publication_year'),
+        latest=Max('publication_year')
+    )
+    
+    authors_with_books = Author.objects.annotate(
+        book_count=Count('book')
+    ).filter(book_count__gt=1)
+    
+    context = {
+        'total_books': total_books,
+        'avg_price': round(avg_price, 2) if avg_price else 0,
+        'earliest_year': years['earliest'],
+        'latest_year': years['latest'],
+        'authors_with_books': authors_with_books,
+    }
+    return render(request, 'index3.html', context)
+
+def task4(request):
+    books = Book.objects.filter(
+        price__gt=1000,
+        publication_year__lt=1980
+    ).order_by('-price')
+    return render(request, 'index4.html', {'books': books})
 # Задание 1.
 
 # Создайте функцию, которая должна: 
